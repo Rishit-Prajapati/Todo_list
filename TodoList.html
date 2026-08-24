@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Todo List</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: rgb(224, 228, 231);
+        }
+
+        .card {
+            background: white;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding: 2rem 1rem;
+            border-radius: 20px;
+            justify-content: center;
+            align-items: center;
+
+        }
+
+        input {
+            width: 350px;
+            height: 40px;
+        }
+
+        .addTodo {
+            padding: 10px;
+            background: blue;
+            color: white;
+        }
+
+
+        .mainDiv {
+            width: 430px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            background: rgb(227, 232, 236);
+
+        }
+
+        .deleteBtn {
+            background: red;
+            color: white;
+            padding: 8px;
+        }
+
+        .todoContainer {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+        <h1>Todo List</h1>
+        <form action="">
+            <input placeholder="Enter todo" type="text">
+            <button type="submit" class="addTodo">Add Todo</button>
+        </form>
+
+
+
+        <div class="deleteBox">
+            <!-- <div class="mainDiv">
+                <p>Content</p>
+                <button class="deleteBtn">DELETE</button>
+            </div> -->
+
+        </div>
+    </div>
+    </div>
+
+    <script>
+        const form = document.querySelector("form");
+        const deleteBox = document.querySelector(".deleteBox");
+        const addBtn = document.querySelector(".addTodo");
+
+        const inp = document.querySelector("input");
+
+        let todos = [];
+
+        form.addEventListener("submit", function (e) {
+            e.preventDefault();
+            let todo = {
+                data: inp.value,
+            };
+            todos.push(todo);
+            displayTodo();
+            form.reset();
+            console.log(todos);
+        });
+
+        function displayTodo() {
+            deleteBox.innerHTML = "";
+            todos.forEach((todo, index) => {
+                const mainDiv = document.createElement("div");
+                mainDiv.classList.add("mainDiv");
+
+                const para = document.createElement("p");
+                para.textContent = todo.data;
+
+                const deleteBtn = document.createElement("button");
+                deleteBtn.textContent = "Delete";
+                deleteBtn.classList.add("deleteBtn");
+
+                mainDiv.append(para, deleteBtn);
+                deleteBox.appendChild(mainDiv);
+
+                deleteBtn.addEventListener("click", function () {
+                    deleteTodo(index);
+                });
+            });
+        }
+
+        function deleteTodo(index) {
+            todos.splice(index, 1);
+            displayTodo();
+        }
+    </script>
+</body>
+
+</html>
